@@ -2,185 +2,83 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
 <header class="navbar">
-
-    <div class="logo">
-        InfluenceAI
-    </div>
+    <div class="logo">InfluenceAI</div>
 
     <nav>
-
         <a href="dashboard.html">Dashboard</a>
-
         <a href="campaigns.html">Campaigns</a>
-
         <a href="influencers.html">Influencers</a>
-
         <a href="ai-tools.html">AI Tools</a>
-
         <a href="profile.html">Profile</a>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+        <div class="notification-wrapper">
+            <span id="notificationBell" onclick="toggleNotifications()">
+                🔔<span class="badge"></span>
+            </span>
+            <div id="notificationList"></div>
+        </div>
 
+        <button id="logoutBtn">Logout</button>
     </nav>
-
 </header>
-
-<!-- =========================================
-     PROFILE SECTION
-========================================= -->
 
 <section class="profile-section">
 
-    <!-- PROFILE BANNER -->
-
     <div class="profile-banner"></div>
-
-    <!-- PROFILE CONTAINER -->
 
     <div class="profile-container">
 
         <!-- PROFILE CARD -->
-
         <div class="profile-card">
 
-            <img src="https://i.pravatar.cc/250"
-                 alt="Profile Image">
+            <img id="profilePic" src="https://i.pravatar.cc/250" alt="Profile Image">
 
-            <h2>Emma Watson</h2>
+            <h2 id="profileName">Loading...</h2>
 
-            <p class="profile-role">
+            <p class="profile-role" id="profileRole"></p>
 
-                Fashion & Lifestyle Influencer
-
-            </p>
-
-            <button>
-
-                Edit Profile
-
-            </button>
+            <button onclick="openEditProfile()">Edit Profile</button>
 
         </div>
 
         <!-- PROFILE DETAILS -->
-
-        <div class="profile-details">
+        <div class="profile-details" id="profileContainer">
 
             <!-- ABOUT -->
-
             <div class="detail-card">
-
                 <h2>About</h2>
-
-                <p>
-
-                    Passionate fashion and lifestyle
-                    creator with expertise in
-                    brand storytelling, audience
-                    engagement, and influencer marketing.
-
-                </p>
-
+                <p id="profileAbout"></p>
             </div>
 
             <!-- PERSONAL DETAILS -->
-
-            <div class="detail-card">
-
+            <div class="detail-card" id="profilePersonal">
                 <h2>Personal Details</h2>
-
-                <p><strong>Name:</strong> Emma Watson</p>
-
-                <p><strong>Email:</strong> emma@gmail.com</p>
-
-                <p><strong>Location:</strong> New York, USA</p>
-
-                <p><strong>Category:</strong> Fashion</p>
-
-                <p><strong>Experience:</strong> 5+ Years</p>
-
             </div>
 
             <!-- SOCIAL MEDIA -->
-
-            <div class="detail-card">
-
+            <div class="detail-card" id="profileSocial">
                 <h2>Social Media Statistics</h2>
-
-                <p><strong>Instagram:</strong> 1.8M Followers</p>
-
-                <p><strong>YouTube:</strong> 850K Subscribers</p>
-
-                <p><strong>TikTok:</strong> 2.1M Followers</p>
-
-                <p><strong>Average Engagement:</strong> 8.9%</p>
-
             </div>
 
             <!-- SKILLS -->
-
             <div class="detail-card">
-
                 <h2>Skills & Expertise</h2>
-
-                <div class="skills">
-
-                    <span>Fashion</span>
-
-                    <span>Brand Promotion</span>
-
-                    <span>Photography</span>
-
-                    <span>Content Creation</span>
-
-                    <span>Video Editing</span>
-
-                    <span>Marketing</span>
-
-                </div>
-
+                <div class="skills" id="profileSkills"></div>
             </div>
 
             <!-- COLLABORATIONS -->
-
             <div class="detail-card">
-
                 <h2>Recent Collaborations</h2>
-
-                <ul class="collab-list">
-
-                    <li>Nike Fashion Campaign</li>
-
-                    <li>Adidas Lifestyle Promotion</li>
-
-                    <li>Zara Winter Collection</li>
-
-                    <li>H&M Influencer Partnership</li>
-
-                </ul>
-
+                <ul class="collab-list" id="profileCollabs"></ul>
             </div>
 
         </div>
@@ -188,59 +86,23 @@
     </div>
 
     <!-- ANALYTICS -->
-
     <div class="analytics-grid">
-
-        <div class="analytics-card">
-
-            <h2>2.1M</h2>
-
-            <p>Total Reach</p>
-
-        </div>
-
-        <div class="analytics-card">
-
-            <h2>8.9%</h2>
-
-            <p>Engagement Rate</p>
-
-        </div>
-
-        <div class="analytics-card">
-
-            <h2>160</h2>
-
-            <p>Campaigns Completed</p>
-
-        </div>
-
-        <div class="analytics-card">
-
-            <h2>92%</h2>
-
-            <p>Brand Satisfaction</p>
-
-        </div>
-
+        <div class="analytics-card"><h2>2.1M</h2><p>Total Reach</p></div>
+        <div class="analytics-card"><h2>8.9%</h2><p>Engagement Rate</p></div>
+        <div class="analytics-card"><h2>160</h2><p>Campaigns Completed</p></div>
+        <div class="analytics-card"><h2>92%</h2><p>Brand Satisfaction</p></div>
     </div>
 
     <!-- CHART -->
-
     <section class="chart-section">
-
         <h2>Audience Growth Analytics</h2>
-
         <canvas id="growthChart"></canvas>
-
     </section>
 
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="js/script.js"></script>
 
 </body>
-
 </html>

@@ -2,261 +2,177 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Tools</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
 <header class="navbar">
-
-    <div class="logo">
-        InfluenceAI
-    </div>
+    <div class="logo">InfluenceAI</div>
 
     <nav>
-
         <a href="dashboard.html">Dashboard</a>
-
         <a href="campaigns.html">Campaigns</a>
-
         <a href="influencers.html">Influencers</a>
-
         <a href="ai-tools.html">AI Tools</a>
-
         <a href="profile.html">Profile</a>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+        <div class="notification-wrapper">
+            <span id="notificationBell" onclick="toggleNotifications()">
+                🔔<span class="badge"></span>
+            </span>
+            <div id="notificationList"></div>
+        </div>
 
+        <button id="logoutBtn">Logout</button>
     </nav>
-
 </header>
 
-<!-- =========================================
-     PAGE TITLE
-========================================= -->
-
 <section class="page-title">
-
     <h1>AI-Powered Tools</h1>
-
     <p>
-
-        Use Artificial Intelligence
-        to improve campaign success,
-        generate captions, and build
-        professional collaboration proposals.
-
+        Use Artificial Intelligence to improve campaign success,
+        generate captions, build proposals, and brainstorm content ideas.
     </p>
-
 </section>
-
-<!-- =========================================
-     AI TOOLS CONTAINER
-========================================= -->
 
 <section class="ai-tools-container">
 
     <!-- AI MATCH PREDICTION -->
-
     <div class="ai-tool-card">
-
         <h2>AI Influencer Match Prediction</h2>
-
-        <p class="tool-description">
-
-            Predict campaign compatibility
-            using AI analytics.
-
-        </p>
+        <p class="tool-description">Predict campaign compatibility using AI analytics.</p>
 
         <div class="form-group">
-
             <label>Followers Count</label>
-
-            <input type="number"
-                   id="followers"
-                   placeholder="Enter followers">
-
+            <input type="number" id="followers" placeholder="Enter followers">
         </div>
 
         <div class="form-group">
-
             <label>Engagement Rate (%)</label>
-
-            <input type="number"
-                   id="engagement"
-                   placeholder="Enter engagement rate">
-
+            <input type="number" id="engagement" placeholder="Enter engagement rate">
         </div>
 
         <div class="form-group">
-
             <label>Content Relevance (%)</label>
-
-            <input type="number"
-                   id="relevance"
-                   placeholder="Enter relevance score">
-
+            <input type="number" id="relevance" placeholder="Enter relevance score">
         </div>
 
-        <button onclick="predictMatch()">
+        <button onclick="predictMatch()">Predict Match</button>
 
-            Predict Match
-
-        </button>
-
-        <div class="result-box"
-             id="predictionResult">
-
+        <div class="result-box" id="predictionResult">
+            <p class="placeholder-text">Your match score will appear here.</p>
         </div>
-
     </div>
 
     <!-- AI CAPTION GENERATOR -->
-
     <div class="ai-tool-card">
-
         <h2>AI Caption Generator</h2>
+        <p class="tool-description">Generate engaging social media captions instantly.</p>
 
-        <p class="tool-description">
-
-            Generate engaging social
-            media captions instantly.
-
-        </p>
-
-        <button onclick="generateCaption()">
-
-            Generate Caption
-
-        </button>
-
-        <div class="result-box"
-             id="captionResult">
-
+        <div class="form-group">
+            <label>Caption Type / Topic</label>
+            <input type="text" id="captionType" placeholder="e.g. fashion, travel, fitness, product launch">
         </div>
 
+        <div class="form-group">
+            <label>Tone</label>
+            <select id="captionTone">
+                <option value="fun">Fun &amp; Playful</option>
+                <option value="professional">Professional</option>
+                <option value="inspirational">Inspirational</option>
+                <option value="bold">Bold &amp; Confident</option>
+            </select>
+        </div>
+
+        <button onclick="generateCaption()">Generate Caption</button>
+
+        <div class="result-box" id="captionResult">
+            <p class="placeholder-text">Enter a topic and tone, then generate your caption.</p>
+        </div>
     </div>
 
     <!-- AI PROPOSAL GENERATOR -->
-
     <div class="ai-tool-card">
-
         <h2>AI Proposal Generator</h2>
-
-        <p class="tool-description">
-
-            Create professional collaboration
-            proposals automatically.
-
-        </p>
+        <p class="tool-description">Create professional collaboration proposals automatically.</p>
 
         <div class="form-group">
-
             <label>Brand Name</label>
-
-            <input type="text"
-                   id="brandName"
-                   placeholder="Enter brand name">
-
+            <input type="text" id="brandName" placeholder="Enter brand name">
         </div>
 
         <div class="form-group">
-
             <label>Campaign Goal</label>
-
-            <textarea id="campaignGoal"
-                      placeholder="Describe campaign goals"></textarea>
-
+            <textarea id="campaignGoal" placeholder="Describe campaign goals"></textarea>
         </div>
 
-        <button onclick="generateProposal()">
+        <button onclick="generateProposal()">Generate Proposal</button>
 
-            Generate Proposal
+        <div class="result-box" id="proposalResult">
+            <h3>Generated Proposal</h3>
+            <p>Please fill all fields.</p>
+        </div>
+    </div>
 
-        </button>
+    <!-- AI CAMPAIGN BRIEF GENERATOR -->
+    <div class="ai-tool-card">
+        <h2>AI Campaign Brief Generator</h2>
+        <p class="tool-description">Generate a structured campaign brief instantly.</p>
 
-        <div class="result-box"
-             id="proposalResult">
-
+        <div class="form-group">
+            <label>Campaign Title</label>
+            <input type="text" id="briefTitle" placeholder="Enter campaign title">
         </div>
 
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="briefCategory" placeholder="e.g. Fashion, Tech">
+        </div>
+
+        <div class="form-group">
+            <label>Budget</label>
+            <input type="number" id="briefBudget" placeholder="Enter budget">
+        </div>
+
+        <button onclick="generateBrief()">Generate Brief</button>
+
+        <div class="result-box" id="briefResult">
+            <p class="placeholder-text">Your campaign brief will appear here.</p>
+        </div>
+    </div>
+
+    <!-- AI CONTENT IDEA GENERATOR -->
+    <div class="ai-tool-card">
+        <h2>AI Content Idea Generator</h2>
+        <p class="tool-description">Get fresh content ideas for any niche.</p>
+
+        <div class="form-group">
+            <label>Niche</label>
+            <input type="text" id="ideaNiche" placeholder="e.g. Travel, Gaming, Fitness">
+        </div>
+
+        <button onclick="generateContentIdeas()">Generate Ideas</button>
+
+        <div class="result-box" id="ideaResult">
+            <p class="placeholder-text">Content ideas will appear here.</p>
+        </div>
     </div>
 
 </section>
 
-<!-- =========================================
-     AI ANALYTICS
-========================================= -->
-
+<!-- AI ANALYTICS -->
 <section class="analytics-grid">
-
-    <div class="analytics-card">
-
-        <h2>95%</h2>
-
-        <p>AI Match Accuracy</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>12K+</h2>
-
-        <p>Captions Generated</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>4K+</h2>
-
-        <p>Proposals Generated</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>87%</h2>
-
-        <p>Campaign Success Rate</p>
-
-    </div>
-
+    <div class="analytics-card"><h2>95%</h2><p>AI Match Accuracy</p></div>
+    <div class="analytics-card"><h2>12K+</h2><p>Captions Generated</p></div>
+    <div class="analytics-card"><h2>4K+</h2><p>Proposals Generated</p></div>
+    <div class="analytics-card"><h2>87%</h2><p>Campaign Success Rate</p></div>
 </section>
-
-<!-- =========================================
-     CHART SECTION
-========================================= -->
-
-<section class="chart-section">
-
-    <h2>AI Performance Analytics</h2>
-
-    <canvas id="growthChart"></canvas>
-
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script src="js/script.js"></script>
 
 </body>
-
 </html>

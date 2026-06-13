@@ -2,160 +2,65 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campaigns</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
 <header class="navbar">
-
-    <div class="logo">
-        InfluenceAI
-    </div>
+    <div class="logo">InfluenceAI</div>
 
     <nav>
-
         <a href="dashboard.html">Dashboard</a>
-
         <a href="campaigns.html">Campaigns</a>
-
         <a href="influencers.html">Influencers</a>
-
         <a href="ai-tools.html">AI Tools</a>
-
         <a href="profile.html">Profile</a>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+        <div class="notification-wrapper">
+            <span id="notificationBell" onclick="toggleNotifications()">
+                🔔<span class="badge"></span>
+            </span>
+            <div id="notificationList"></div>
+        </div>
 
+        <button id="logoutBtn">Logout</button>
     </nav>
-
 </header>
 
-<!-- =========================================
-     PAGE TITLE
-========================================= -->
-
 <section class="page-title">
-
     <h1>Campaign Management</h1>
-
-    <p>
-
-        Create and manage influencer
-        marketing campaigns dynamically.
-
-    </p>
-
+    <p>Create and manage influencer marketing campaigns dynamically.</p>
 </section>
 
-<!-- =========================================
-     CREATE CAMPAIGN
-========================================= -->
-
+<!-- CREATE CAMPAIGN (Brands only - hide via JS if needed) -->
 <section class="create-campaign">
-
     <h2>Create Campaign</h2>
 
     <form id="campaignForm">
-
-        <input type="text"
-               id="campaignTitle"
-               placeholder="Campaign Title"
-               required>
-
-        <input type="text"
-               id="campaignCategory"
-               placeholder="Category"
-               required>
-
-        <input type="number"
-               id="campaignBudget"
-               placeholder="Budget"
-               required>
-
-        <textarea id="campaignDescription"
-                  placeholder="Campaign Description"
-                  required></textarea>
-
-        <button type="submit">
-
-            Create Campaign
-
-        </button>
-
+        <input type="text" id="campaignTitle" placeholder="Campaign Title" required>
+        <input type="text" id="campaignCategory" placeholder="Category" required>
+        <input type="number" id="campaignBudget" placeholder="Budget" required>
+        <textarea id="campaignDescription" placeholder="Campaign Description" required></textarea>
+        <button type="submit">Create Campaign</button>
     </form>
-
 </section>
 
-<!-- =========================================
-     DYNAMIC CAMPAIGNS
-========================================= -->
-
-<section class="dynamic-campaigns"
-         id="campaignContainer">
-
-</section>
-
-<!-- =========================================
-     CAMPAIGN ANALYTICS
-========================================= -->
+<!-- DYNAMIC CAMPAIGNS -->
+<section class="dynamic-campaigns" id="campaignContainer"></section>
 
 <section class="analytics-grid">
-
-    <div class="analytics-card">
-
-        <h2>320+</h2>
-
-        <p>Total Campaigns</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>₹25M</h2>
-
-        <p>Total Budget Managed</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>87%</h2>
-
-        <p>Campaign Success Rate</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>1.8M</h2>
-
-        <p>Total Campaign Reach</p>
-
-    </div>
-
+    <div class="analytics-card"><h2>320+</h2><p>Total Campaigns</p></div>
+    <div class="analytics-card"><h2>₹25M</h2><p>Total Budget Managed</p></div>
+    <div class="analytics-card"><h2>87%</h2><p>Campaign Success Rate</p></div>
+    <div class="analytics-card"><h2>1.8M</h2><p>Total Campaign Reach</p></div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="js/script.js"></script>
 
 </body>
-
 </html>

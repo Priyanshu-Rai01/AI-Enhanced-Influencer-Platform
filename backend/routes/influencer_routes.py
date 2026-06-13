@@ -61,23 +61,30 @@ def add_influencer():
 # GET ALL INFLUENCERS
 # =========================================
 
-@influencer_bp.route(
-    '/influencers',
-    methods=['GET']
-)
+@influencer_bp.route('/influencers', methods=['GET'])
 def get_all_influencers():
 
-    influencers = Influencer.query.all()
+    query = Influencer.query
 
-    result = []
+    category = request.args.get('category')
+    location = request.args.get('location')
+    min_followers = request.args.get('min_followers')
+    min_engagement = request.args.get('min_engagement')
 
-    for influencer in influencers:
+    if category and category.lower() != 'all':
+        query = query.filter(Influencer.category == category)
 
-        result.append(
-            influencer.to_dict()
-        )
+    if location:
+        query = query.filter(Influencer.location.like(f"%{location}%"))
 
-    return jsonify(result), 200
+    if min_followers:
+        query = query.filter(Influencer.followers >= int(min_followers))
+
+    if min_engagement:
+        query = query.filter(Influencer.engagement_rate >= float(min_engagement))
+
+    influencers = query.all()
+    return jsonify([i.to_dict() for i in influencers]), 200
 
 # =========================================
 # GET SINGLE INFLUENCER

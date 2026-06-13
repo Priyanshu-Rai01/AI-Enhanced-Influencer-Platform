@@ -2,218 +2,80 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
 <header class="navbar">
-
-    <div class="logo">
-        InfluenceAI
-    </div>
+    <div class="logo">InfluenceAI</div>
 
     <nav>
-
         <a href="dashboard.html">Dashboard</a>
-
         <a href="campaigns.html">Campaigns</a>
-
         <a href="influencers.html">Influencers</a>
-
         <a href="ai-tools.html">AI Tools</a>
-
         <a href="profile.html">Profile</a>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+        <div class="notification-wrapper">
+            <span id="notificationBell" onclick="toggleNotifications()">
+                🔔<span class="badge"></span>
+            </span>
+            <div id="notificationList"></div>
+        </div>
 
+        <button id="logoutBtn">Logout</button>
     </nav>
-
 </header>
 
-<!-- =========================================
-     PAGE TITLE
-========================================= -->
-
 <section class="page-title">
-
     <h1>Dashboard Overview</h1>
-
-    <p>
-
-        Track campaigns, influencers,
-        AI insights, and audience growth.
-
-    </p>
-
+    <p>Track campaigns, influencers, AI insights, and audience growth.</p>
 </section>
-
-<!-- =========================================
-     DASHBOARD STATS
-========================================= -->
 
 <section class="dashboard">
-
     <div class="dashboard-cards">
-
-        <div class="dash-card">
-
-            <h2>2.1M</h2>
-
-            <p>Total Reach</p>
-
-        </div>
-
-        <div class="dash-card">
-
-            <h2>320+</h2>
-
-            <p>Campaigns Completed</p>
-
-        </div>
-
-        <div class="dash-card">
-
-            <h2>8.9%</h2>
-
-            <p>Engagement Rate</p>
-
-        </div>
-
-        <div class="dash-card">
-
-            <h2>95%</h2>
-
-            <p>AI Match Accuracy</p>
-
-        </div>
-
+        <div class="dash-card"><h2>2.1M</h2><p>Total Reach</p></div>
+        <div class="dash-card"><h2>320+</h2><p>Campaigns Completed</p></div>
+        <div class="dash-card"><h2>8.9%</h2><p>Engagement Rate</p></div>
+        <div class="dash-card"><h2>95%</h2><p>AI Match Accuracy</p></div>
     </div>
-
 </section>
-
-<!-- =========================================
-     ANALYTICS
-========================================= -->
 
 <section class="analytics-grid">
-
-    <div class="analytics-card">
-
-        <h2>1.8M</h2>
-
-        <p>Monthly Audience Reach</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>540K</h2>
-
-        <p>New Followers</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>87%</h2>
-
-        <p>Campaign Success Rate</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>4.9/5</h2>
-
-        <p>Brand Ratings</p>
-
-    </div>
-
+    <div class="analytics-card"><h2>1.8M</h2><p>Monthly Audience Reach</p></div>
+    <div class="analytics-card"><h2>540K</h2><p>New Followers</p></div>
+    <div class="analytics-card"><h2>87%</h2><p>Campaign Success Rate</p></div>
+    <div class="analytics-card"><h2>4.9/5</h2><p>Brand Ratings</p></div>
 </section>
-
-<!-- =========================================
-     CHART SECTION
-========================================= -->
 
 <section class="chart-section">
-
     <h2>Audience Growth Analytics</h2>
-
     <canvas id="growthChart"></canvas>
-
 </section>
 
-<!-- =========================================
-     RECENT ACTIVITY
-========================================= -->
-
 <section class="features">
-
     <div class="card">
-
         <h2>Recent Campaign</h2>
-
-        <p>
-
-            Nike Summer Campaign
-            reached over 500K users
-            in the first week.
-
-        </p>
-
+        <p>Nike Summer Campaign reached over 500K users in the first week.</p>
     </div>
 
     <div class="card">
-
         <h2>Top Influencer</h2>
-
-        <p>
-
-            Emma Watson achieved
-            the highest engagement
-            this month.
-
-        </p>
-
+        <p>Emma Watson achieved the highest engagement this month.</p>
     </div>
 
     <div class="card">
-
         <h2>AI Recommendation</h2>
-
-        <p>
-
-            Suggested collaboration
-            with Gaming Influencers
-            for higher reach.
-
-        </p>
-
+        <p>Suggested collaboration with Gaming Influencers for higher reach.</p>
     </div>
-
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="js/script.js"></script>
 
 </body>
-
 </html>

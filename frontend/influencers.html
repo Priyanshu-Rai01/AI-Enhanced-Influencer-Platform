@@ -2,156 +2,77 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Influencers</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
 <header class="navbar">
-
-    <div class="logo">
-        InfluenceAI
-    </div>
+    <div class="logo">InfluenceAI</div>
 
     <nav>
-
         <a href="dashboard.html">Dashboard</a>
-
         <a href="campaigns.html">Campaigns</a>
-
         <a href="influencers.html">Influencers</a>
-        
         <a href="ai-tools.html">AI Tools</a>
-
         <a href="profile.html">Profile</a>
 
-        <button id="logoutBtn">
-            Logout
-        </button>
+        <div class="notification-wrapper">
+            <span id="notificationBell" onclick="toggleNotifications()">
+                🔔<span class="badge"></span>
+            </span>
+            <div id="notificationList"></div>
+        </div>
 
+        <button id="logoutBtn">Logout</button>
     </nav>
-
 </header>
 
-<!-- =========================================
-     PAGE TITLE
-========================================= -->
-
 <section class="page-title">
-
     <h1>Top Influencers</h1>
-
-    <p>
-
-        Discover top-performing influencers
-        across multiple categories.
-
-    </p>
-
+    <p>Discover top-performing influencers across multiple categories.</p>
 </section>
 
-<!-- =========================================
-     FILTER SECTION
-========================================= -->
-
+<!-- FILTER SECTION -->
 <section class="create-campaign">
-
     <h2>Search Influencers</h2>
 
-    <form>
-
-        <input type="text"
-               placeholder="Search by category">
-
-        <select>
-
-            <option>All Categories</option>
-
-            <option>Fitness</option>
-
-            <option>Gaming</option>
-
-            <option>Fashion</option>
-
-            <option>Technology</option>
-
-        </select>
-
-        <button type="submit">
-
-            Search
-
-        </button>
-
+    <form id="influencerFilterForm">
+        <input type="text" id="filterCategory" placeholder="Category (e.g. Fashion)">
+        <input type="text" id="filterLocation" placeholder="Location">
+        <input type="number" id="filterFollowers" placeholder="Min Followers">
+        <input type="number" id="filterEngagement" placeholder="Min Engagement %" step="0.1">
+        <button type="submit">Search</button>
     </form>
-
 </section>
 
-<!-- =========================================
-     DYNAMIC INFLUENCERS
-========================================= -->
+<!-- DYNAMIC INFLUENCERS -->
+<section class="dynamic-campaigns" id="influencerContainer"></section>
 
-<section class="dynamic-campaigns"
-         id="influencerContainer">
-
+<!-- MY APPLICATIONS (visible for influencers) -->
+<section class="page-title">
+    <h1>My Applications</h1>
 </section>
+<section class="dynamic-campaigns" id="myApplicationsContainer"></section>
 
-<!-- =========================================
-     ANALYTICS
-========================================= -->
+<!-- MY INVITES (visible for influencers) -->
+<section class="page-title">
+    <h1>My Invites</h1>
+</section>
+<section class="dynamic-campaigns" id="myInvitesContainer"></section>
 
+<!-- ANALYTICS -->
 <section class="analytics-grid">
-
-    <div class="analytics-card">
-
-        <h2>5K+</h2>
-
-        <p>Total Influencers</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>92%</h2>
-
-        <p>Successful Collaborations</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>8.7%</h2>
-
-        <p>Average Engagement</p>
-
-    </div>
-
-    <div class="analytics-card">
-
-        <h2>1.5M</h2>
-
-        <p>Average Reach</p>
-
-    </div>
-
+    <div class="analytics-card"><h2>5K+</h2><p>Total Influencers</p></div>
+    <div class="analytics-card"><h2>92%</h2><p>Successful Collaborations</p></div>
+    <div class="analytics-card"><h2>8.7%</h2><p>Average Engagement</p></div>
+    <div class="analytics-card"><h2>1.5M</h2><p>Average Reach</p></div>
 </section>
 
 <script src="js/script.js"></script>
 
 </body>
-
 </html>

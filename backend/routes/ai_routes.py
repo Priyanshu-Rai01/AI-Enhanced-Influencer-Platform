@@ -151,3 +151,63 @@ def generate_proposal():
         proposal
 
     }), 200
+
+# =========================================
+# AI CAMPAIGN BRIEF GENERATOR
+# =========================================
+
+@ai_bp.route('/generate_brief', methods=['POST'])
+def generate_brief():
+    data = request.get_json()
+
+    title = data.get('title', 'Campaign')
+    category = data.get('category', 'General')
+    budget = data.get('budget', 0)
+
+    brief = f'''
+    Campaign Brief: {title}
+
+    Category: {category}
+    Budget: ₹{budget}
+
+    Objective:
+    Drive brand awareness and engagement through authentic
+    {category.lower()} content tailored to the target audience.
+
+    Deliverables:
+    - 2 Instagram feed posts
+    - 3 Instagram Stories
+    - 1 Reel/Short-form video
+
+    Content Guidelines:
+    - Highlight key product/brand features naturally
+    - Maintain authentic, relatable tone
+    - Include campaign-specific hashtags and brand tags
+
+    Timeline:
+    Content to be delivered within 7 days of collaboration confirmation.
+    '''
+
+    return jsonify({"brief": brief}), 200
+
+
+# =========================================
+# AI CONTENT IDEA GENERATOR
+# =========================================
+
+@ai_bp.route('/generate_content_ideas', methods=['POST'])
+def generate_content_ideas():
+    data = request.get_json()
+    niche = data.get('niche', 'General')
+
+    ideas = [
+        f"Behind-the-scenes look at a day in {niche}",
+        f"Top 5 tips every {niche} enthusiast should know",
+        f"Before vs After transformation in {niche}",
+        f"Day-in-the-life vlog featuring {niche}",
+        f"Myth-busting common misconceptions about {niche}",
+        f"Unboxing/first impressions related to {niche}",
+        f"Q&A session answering audience questions on {niche}"
+    ]
+
+    return jsonify({"ideas": random.sample(ideas, 4)}), 200
