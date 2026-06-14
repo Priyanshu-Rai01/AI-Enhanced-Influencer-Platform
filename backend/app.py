@@ -26,10 +26,6 @@ app.register_blueprint(invite_bp)
 app.register_blueprint(profile_bp)
 app.register_blueprint(notification_bp)
 
-# Auto-create tables on startup
-with app.app_context():
-    db.create_all()
-
 @app.route('/')
 def home():
     return {"message": "AI Influencer Platform Backend Running"}
